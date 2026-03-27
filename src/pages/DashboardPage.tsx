@@ -4,7 +4,11 @@ import client from '@/api/client'
 
 export default function DashboardPage() {
   const [data, setData] = useState<any>(null)
-
+  const COLORS = {
+  EMS: 'bg-purple-500',
+  Cardio: 'bg-green-500',
+  Musculation: 'bg-blue-500',
+}
   const load = async () => {
     const res = await client.get('/dashboard/')
     setData(res.data)
@@ -35,13 +39,28 @@ export default function DashboardPage() {
         </div>
 
         {/* SPORTS */}
-        <div className="grid grid-cols-3 gap-4">
+        
 
-          <SportCard title="EMS" value={data.ems} color="bg-purple-500" />
-          <SportCard title="Cardio" value={data.cardio} color="bg-green-500" />
-          <SportCard title="Musculation" value={data.musculation} color="bg-blue-500" />
+<div className="grid grid-cols-3 gap-4">
 
-        </div>
+  {Object.entries(data.sports).map(([sport, values]: any) => (
+    <div
+      key={sport}
+      className={`${COLORS[sport as keyof typeof COLORS]} text-white p-6 rounded-2xl shadow`}
+    >
+      <p className="text-sm opacity-80">{sport}</p>
+
+      <p className="text-2xl font-bold mt-2">
+        {values.coaches} coache(s)
+      </p>
+
+      <p className="text-2xl font-bold">
+        {values.sessions} session(s)
+      </p>
+    </div>
+  ))}
+
+</div>
 
       </div>
     </div>

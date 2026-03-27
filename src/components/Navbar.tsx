@@ -16,8 +16,12 @@ export default function Navbar() {
       <div className="flex gap-6 text-sm">
         <Link to="/home"        className="hover:text-brand-100">Accueil</Link>
         <Link to="/reservation" className="hover:text-brand-100">Séances</Link>
-        <Link to="/dashboard"   className="hover:text-brand-100">Dashboard</Link>
-        <Link to="/coaches"     className="hover:text-brand-100">Coaches</Link>
+        {user?.is_admin === 1 && (
+  <>
+    <Link to="/dashboard">Dashboard</Link>
+    <Link to="/coaches">Coaches</Link>
+  </>
+)}
       </div>
       <div className="flex items-center gap-3 text-sm">
         <span className="opacity-70">{user?.nom}</span>
